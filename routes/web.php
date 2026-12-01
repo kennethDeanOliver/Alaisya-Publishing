@@ -11,6 +11,7 @@ Route::get('/home', [WebController::class, 'home']);
 Route::get('/services', [WebController::class, 'services']);
 Route::get('/authors', [AuthorController::class, 'authors']);
 Route::get('/articles', [ArticleController::class, 'articles']);
+Route::get('/articles/{article:slug}', [ArticleController::class, 'article']);
 Route::get('/about', [WebController::class, 'about']);
 Route::get('/catalog', [BookController::class, 'bookCatalog']);
 Route::get('/publishing', [BookController::class, 'bookPublishing']);

@@ -10,6 +10,11 @@ class ArticleController extends Controller
     public function articles()
     {
         $articles = Article::all();
-        return view('articles', compact('articles'));
+        return view('article.articles', compact('articles'));
+    }
+
+    public function article(Article $article)
+    {
+        return view('article.article', compact('article'));
     }
 }

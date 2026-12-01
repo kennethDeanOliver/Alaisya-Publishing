@@ -1,0 +1,122 @@
+@extends('layout.mainlayout')
+
+@php
+    $title = data_get($article, 'title');
+    $slug = data_get($article, 'slug');
+    $category = data_get($article, 'category');
+    $author = data_get($article, 'author');
+    $dateValue = data_get($article, 'date');
+    $dateLabel = $dateValue
+        ? \Illuminate\Support\Carbon::parse($dateValue)->translatedFormat('d F Y')
+        : null;
+    $excerpt = data_get($article, 'excerpt');
+    $coverImage = data_get($article, 'image');
+    $readTime = data_get($article, 'read_time');
+    $content = data_get($article, 'content');
+@endphp
+
+@section('title', $title . ' | Artikel Alaisya Publishing')
+
+@section('content')
+{{-- Article heading --}}
+<section class="border-b border-stone-200 bg-[#f4eee5]">
+    <div class="mx-auto max-w-4xl px-6 py-10 md:py-14">
+        <div class="mb-8 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+            <a href="{{ url('/') }}" class="transition hover:text-[#315b45]">Beranda</a>
+            <span>/</span>
+            <a href="{{ url('/articles') }}" class="transition hover:text-[#315b45]">Artikel</a>
+            <span>/</span>
+            <span class="text-stone-700">{{ $category }}</span>
+        </div>
+
+        <a href="{{ url('/articles') }}" class="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-[#315b45] transition hover:text-[#98764f]">
+            <span aria-hidden="true">←</span> Kembali ke Artikel
+        </a>
+
+        <span class="inline-flex rounded-full border border-[#c9b18d] bg-white/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-[#8b6c45]">
+            {{ $category }}
+        </span>
+
+        <h1 class="mt-5 font-serif text-3xl font-semibold leading-tight text-stone-900 sm:text-4xl md:text-5xl">
+            {{ $title }}
+        </h1>
+
+        @if($excerpt)
+            <p class="mt-6 max-w-3xl text-base leading-7 text-stone-600 md:text-lg md:leading-8">
+                {{ $excerpt }}
+            </p>
+        @endif
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-stone-300/80 pt-5 text-xs text-stone-500">
+            <span>Oleh <span class="font-semibold text-stone-800">{{ $author }}</span></span>
+            @if($dateLabel)
+                <span class="hidden text-stone-300 sm:inline">|</span>
+                <time datetime="{{ \Illuminate\Support\Carbon::parse($dateValue)->toDateString() }}">{{ $dateLabel }}</time>
+            @endif
+            @if($readTime)
+                <span class="hidden text-stone-300 sm:inline">|</span>
+                <span>{{ $readTime }}</span>
+            @endif
+        </div>
+    </div>
+</section>
+
+<section class="mx-auto max-w-5xl px-6 pt-9 md:pt-12">
+    <div class="relative flex min-h-55 items-center justify-center overflow-hidden rounded-2xl border border-stone-200 bg-linear-to-br from-[#e8dfd2] via-[#d8c7ae] to-[#a58e6d] shadow-sm md:min-h-107.5">
+        @if($coverImage)
+            <img src="{{ asset($coverImage) }}" alt="{{ $title }}" class="absolute inset-0 h-full w-full object-cover">
+        @else
+            <div class="relative z-10 mx-6 flex min-h-47.5 w-full max-w-xl items-center justify-center border border-white/70 bg-[#f4eee5]/75 p-8 text-center shadow-lg backdrop-blur-sm md:min-h-75">
+                <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-[.28em] text-[#98764f]">Alaisya Publishing</span>
+                    <div class="mx-auto my-5 h-px w-14 bg-[#98764f]"></div>
+                    <p class="font-serif text-2xl leading-snug text-stone-800 md:text-4xl">{{ $title }}</p>
+                    <p class="mt-4 text-xs text-stone-500">Ruang untuk gagasan dan cerita</p>
+                </div>
+            </div>
+        @endif
+    </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(260px,.85fr)] lg:gap-14">
+        <article class="min-w-0">
+            <div class="mb-8 flex items-center justify-between border-b border-stone-200 pb-5">
+                <span class="text-xs font-semibold uppercase tracking-[.16em] text-[#98764f]">Isi Artikel</span>
+                <a href="{{ url('/articles') }}" class="text-xs font-semibold text-[#315b45] hover:text-[#98764f]">Artikel lainnya →</a>
+            </div>
+
+            <div class="space-y-7 text-sm leading-8 text-stone-700 md:text-base">
+                @if($content)
+                    <div class="whitespace-pre-line">{{ $content }}</div>
+                @else
+                    <p>Konten artikel akan ditampilkan di sini. Masukkan isi artikel melalui data yang dikirimkan oleh controller pada field <code>content</code> atau <code>sections</code>.</p>
+                    <p>Untuk membuat artikel lebih mudah dibaca, pisahkan pembahasan menjadi beberapa paragraf dan gunakan subjudul ketika berpindah ke topik baru.</p>
+                @endif
+            </div>
+
+            <div class="mt-12 border-t border-stone-200 pt-7">
+                <a href="{{ url('/articles') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-[#315b45] transition hover:text-[#98764f]">
+                    <span aria-hidden="true">←</span> Lihat Artikel Lainnya
+                </a>
+            </div>
+        </article>
+
+        <aside class="space-y-6">
+            <div class="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
+                <p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#98764f]">Tentang Alaisya Publishing</p>
+                <h2 class="mt-3 font-serif text-2xl font-semibold leading-snug text-stone-900">Setiap Gagasan Layak Menemukan Pembacanya.</h2>
+                <p class="mt-4 text-sm leading-6 text-stone-600">Alaisya Publishing mendampingi penulis menghadirkan karya yang berkualitas, bermakna, dan siap menjangkau pembaca.</p>
+                <a href="{{ url('/about') }}" class="mt-5 inline-flex text-sm font-semibold text-[#315b45] hover:text-[#98764f]">Mengenal Kami →</a>
+            </div>
+
+            <div class="rounded-xl bg-[#19372c] p-6 text-white">
+                <p class="text-[10px] font-semibold uppercase tracking-[.2em] text-[#d8c19e]">Punya Gagasan?</p>
+                <h2 class="mt-3 font-serif text-2xl font-semibold leading-snug">Wujudkan Naskah Anda Menjadi Buku.</h2>
+                <p class="mt-3 text-sm leading-6 text-white/70">Mulai perjalanan penerbitan Anda bersama Alaisya Publishing.</p>
+                <a href="{{ url('/publishing') }}" class="mt-6 inline-flex rounded-lg bg-[#f7f2e9] px-5 py-3 text-sm font-semibold text-[#19372c] transition hover:bg-white">Pelajari Prosesnya →</a>
+            </div>
+        </aside>
+    </div>
+</section>
+@endsection

@@ -11,53 +11,21 @@ class AuthorSeeder extends Seeder
     {
         $authors = [
             [
-                'name' => 'Dr. Sinta Rahma',
-                'field' => 'Pendidikan & Pengembangan Pembelajaran',
-                'bio' => 'Menulis tentang pendidikan, pembelajaran, dan cara membangun lingkungan belajar yang lebih baik.',
+                'name' => "Yurika Fauzia Wardhani, S.Psi., M.Psi., Psikolog",
+                'field' => "Psikolog Klinis, Akademisi, Peneliti Kesehatan Masyarakat & Trainer",
+                'bio' => "Yurika Fauzia Wardhani adalah seorang psikolog klinis, akademisi, peneliti, sekaligus praktisi pengembangan diri.",
                 'books' => 3,
-                'initials' => 'SR',
-                'image' => null,
+                'initials' => "YFW",
+                'image' => "images/authors/yurika_fauzia_wardhani.jpeg",
             ],
             [
-                'name' => 'Budi Santoso',
-                'field' => 'Sejarah & Kebudayaan',
-                'bio' => 'Mengangkat kisah, sejarah, dan kekayaan budaya Nusantara melalui tulisan yang mudah dipahami.',
-                'books' => 2,
-                'initials' => 'BS',
-                'image' => null,
-            ],
-            [
-                'name' => 'A. Pratama',
-                'field' => 'Psikologi & Pengembangan Diri',
-                'bio' => 'Mengeksplorasi hubungan manusia dengan dirinya sendiri, orang lain, dan makna kehidupan.',
-                'books' => 2,
-                'initials' => 'AP',
-                'image' => null,
-            ],
-            [
-                'name' => 'Rina Lestari',
-                'field' => 'Ekonomi & Bisnis',
-                'bio' => 'Menyajikan topik ekonomi dan keuangan dengan pendekatan yang dekat dengan kehidupan sehari-hari.',
-                'books' => 2,
-                'initials' => 'RL',
-                'image' => null,
-            ],
-            [
-                'name' => 'Dewi Anggraini',
-                'field' => 'Kesehatan Mental & Gaya Hidup',
-                'bio' => 'Menulis tentang keseimbangan hidup, kesehatan mental, dan kebiasaan yang mendukung kesejahteraan.',
-                'books' => 1,
-                'initials' => 'DA',
-                'image' => null,
-            ],
-            [
-                'name' => 'Andi Kurniawan',
-                'field' => 'Pengembangan Diri & Produktivitas',
-                'bio' => 'Membahas kesederhanaan, produktivitas, dan langkah-langkah kecil untuk hidup lebih terarah.',
-                'books' => 1,
-                'initials' => 'AK',
-                'image' => null,
-            ],
+                'name' => "Syamsul Huda, S.Psi., M.Psi., Psikolog",
+                'field' => "Psikolog Klinis, Konsultan Personal, Terapis & Trainer",
+                'bio' => "Huda Samudera adalah seorang psikolog klinis, terapis, hipnoterapis, serta trainer pengembangan diri yang memiliki pengalaman lebih dari dua dekade dalam mendampingi individu maupun organisasi.",
+                'books' => 0,
+                'initials' => "SH",
+                'image' => "images/authors/syamsul_hadi.jpeg",
+            ]
         ];
 
         foreach ($authors as $author) {

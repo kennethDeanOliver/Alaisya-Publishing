@@ -10,7 +10,6 @@
 
         <div class="mx-auto grid max-w-7xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
 
-            {{-- Brand Information --}}
             <div>
                 <a href="{{ url('/') }}" class="inline-block">
                     <img
@@ -27,7 +26,6 @@
                 </p>
             </div>
 
-            {{-- Navigation --}}
             <div>
                 <h3 class="mb-5 font-serif text-lg font-semibold">
                     Navigasi
@@ -40,7 +38,6 @@
                 </ul>
             </div>
 
-            {{-- Publishing --}}
             <div>
                 <h3 class="mb-5 font-serif text-lg font-semibold">
                     Penerbitan
@@ -54,7 +51,6 @@
                 </ul>
             </div>
 
-            {{-- Contact --}}
             <div>
                 <h3 class="mb-5 font-serif text-lg font-semibold">
                     Hubungi Kami
@@ -80,7 +76,6 @@
 
         </div>
 
-        {{-- Copyright --}}
         <div class="border-t border-white/10">
             <div class="mx-auto flex max-w-7xl flex-col justify-between gap-3 px-6 py-5 text-xs text-white/45 sm:flex-row">
 

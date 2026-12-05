@@ -15,11 +15,9 @@
                 Kami adalah penerbit buku yang mendampingi penulis dari naskah hingga karya yang siap dibaca, tersebar luas, dan memberi manfaat.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
-                <div class="cursor-not-allowed inline-block">
-                    <a href="{{ url('/terbitkan-buku') }}" aria-disabled="true" tabindex="-1" class="pointer-events-none select-none inline-flex items-center gap-3 rounded-lg bg-[#19372c] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#10291f]">
-                        Terbitkan Buku Anda <span aria-hidden="true">→</span>
-                    </a>
-                </div>
+                <a href="{{ url('/publishing') }}" class="inline-flex items-center gap-3 rounded-lg bg-[#19372c] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#10291f]">
+                    Terbitkan Buku Anda <span aria-hidden="true">→</span>
+                </a>
                 <a href="{{ url('/catalog') }}" class="rounded-lg border border-stone-400 px-6 py-3.5 text-sm font-semibold text-stone-800 transition hover:bg-white">
                     Jelajahi Katalog
                 </a>
@@ -67,9 +65,9 @@
                 <h3 class="mt-4 font-serif text-3xl leading-tight">Kami Siap Membantu Mewujudkannya Menjadi Buku.</h3>
                 <p class="mt-4 text-sm leading-6 text-white/75">Mulai dari konsultasi, editing, desain, hingga penerbitan.</p>
             </div>
-            <div class="cursor-not-allowed inline-block">
-                <a href="{{ url('/terbitkan-buku') }}" aria-disabled="true" tabindex="-1" class="pointer-events-none select-none mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-[#f7f2e9] px-4 py-3 text-sm font-semibold text-[#19372c] hover:bg-white">Konsultasi Sekarang →</a>
-            </div>
+            <a href="{{ url('/publishing') }}" class="mt-8 inline-flex items-center justify-center gap-2 rounded-lg bg-[#f7f2e9] px-4 py-3 text-sm font-semibold text-[#19372c] hover:bg-white">
+                Konsultasi Sekarang →
+            </a>
         </aside>
     </div>
 </section>

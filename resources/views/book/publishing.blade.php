@@ -11,7 +11,7 @@
             <p class="mt-4 max-w-xl text-sm leading-7 text-stone-600">Kami membuka kesempatan bagi Anda untuk menerbitkan karya. Ikuti langkah-langkah berikut dan kirimkan naskah Anda kepada Alaisya Publishing.</p>
         </div>
         <div class="h-48 overflow-hidden rounded-xl bg-[#d8c7ae] md:h-60">
-            <img src="{{ asset('images/manuscript-workspace.jpg') }}" alt="Penulis sedang bekerja dengan naskah" class="h-full w-full object-cover" onerror="this.style.display='none';">
+            <img src="{{ asset('images/book-typing.jpg') }}" alt="Penulis sedang bekerja dengan naskah" class="h-full w-full object-cover" onerror="this.style.display='none';">
         </div>
     </div>
 </section>
@@ -90,7 +90,31 @@
                 <p class="mt-2 text-xs text-stone-400">Format PDF/DOC/DOCX. Maksimal ukuran file perlu disesuaikan dengan validasi server.</p>
                 @error('manuscript')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
-            <button type="submit" class="sm:col-span-2 rounded-lg bg-[#19372c] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#10291f]">Kirim Naskah</button>
+            <div class="sm:col-span-2">
+                <label for="cover_image" class="mb-2 block text-xs font-semibold text-stone-700">
+                    Gambar Sampul Buku (Opsional)
+                </label>
+
+            <input
+                id="cover_image"
+                type="file"
+                name="cover_image"
+                accept=".jpg,.jpeg,.png,.webp"
+                class="block w-full rounded-lg border border-stone-300 bg-white text-sm text-stone-600
+                file:mr-4 file:border-0 file:bg-[#eee9e1] file:px-4 file:py-3
+                file:text-xs file:font-semibold file:text-stone-700"
+            >
+
+            <p class="mt-2 text-xs text-stone-400">
+                Format JPG, JPEG, PNG, atau WEBP. Maksimal ukuran 5 MB.
+            </p>
+
+            @error('cover_image')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+            <button type="submit" class="sm:col-span-2 rounded-lg bg-[#19372c] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#10291f]" disabled>Kirim Naskah</button>
         </form>
     </div>
 
@@ -106,7 +130,6 @@
                 <li class="flex gap-3"><span class="text-[#98764f]">✓</span><span>{{ $guide }}</span></li>
             @endforeach
         </ul>
-        <a href="{{ asset('files/panduan-penulisan.pdf') }}" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#315b45] hover:underline">Unduh Panduan Lengkap →</a>
     </aside>
 </section>
 @endsection

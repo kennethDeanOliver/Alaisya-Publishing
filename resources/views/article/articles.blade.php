@@ -10,7 +10,6 @@
     });
 @endphp
 
-{{-- Page introduction --}}
 <section class="border-b border-stone-200 bg-[#f4eee5]">
     <div class="mx-auto max-w-7xl px-6 py-12 md:py-16">
         <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#98764f]">Cerita, wawasan, dan inspirasi</p>

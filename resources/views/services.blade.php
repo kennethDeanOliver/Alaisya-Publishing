@@ -11,7 +11,7 @@
             <p class="mt-5 max-w-xl text-sm leading-7 text-stone-600">Kami menyediakan layanan lengkap untuk membantu naskah Anda menjadi buku yang berkualitas dan siap diterbitkan.</p>
         </div>
         <div class="h-56 overflow-hidden rounded-xl bg-[#d8c7ae] md:h-72">
-            <img src="{{ asset('images/publishing-services.jpg') }}" alt="Proses penyuntingan naskah" class="h-full w-full object-cover" onerror="this.style.display='none';">
+            <img src="{{ asset('images/book-writing.jpg') }}" alt="Menulis naskah buku" class="h-full w-full object-cover" onerror="this.style.display='none';">
         </div>
     </div>
 </section>
@@ -45,11 +45,11 @@
     <div class="flex flex-col gap-6 rounded-2xl bg-[#19372c] p-8 text-white md:flex-row md:items-center md:justify-between md:p-10">
         <div class="flex items-center gap-6">
             <div class="hidden h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-white/10 md:block">
-                <img src="{{ asset('images/books-stack.jpg') }}" alt="Tumpukan buku" class="h-full w-full object-cover" onerror="this.style.display='none';">
+                <img src="{{ asset('images/book-pile.jpg') }}" alt="Tumpukan buku" class="h-full w-full object-cover" onerror="this.style.display='none';">
             </div>
             <div><h2 class="font-serif text-2xl font-semibold">Siap menerbitkan buku Anda?</h2><p class="mt-2 text-sm text-white/70">Konsultasikan naskah Anda sekarang juga.</p></div>
         </div>
-        <a href="{{ url('/terbitkan-buku') }}" class="shrink-0 rounded-lg bg-[#f7f2e9] px-6 py-3 text-center text-sm font-semibold text-[#19372c] hover:bg-white">Terbitkan Buku Sekarang →</a>
+        <a href="{{ url('/publishing') }}" class="shrink-0 rounded-lg bg-[#f7f2e9] px-6 py-3 text-center text-sm font-semibold text-[#19372c] hover:bg-white">Terbitkan Buku Sekarang →</a>
     </div>
 </section>
 @endsection

@@ -1,13 +1,12 @@
 @php
-    $bookTitle = data_get($book, 'title', 'Judul Buku');
-    $bookAuthor = data_get($book, 'author', 'Nama Penulis');
-    $bookPrice = data_get($book, 'price', 'Hubungi kami');
+    $bookTitle = data_get($book, 'title');
+    $bookAuthor = data_get($book, 'author');
+    $bookPrice = data_get($book, 'price');
     $bookCover = data_get($book, 'cover');
-    $bookUrl = data_get($book, 'url', '#');
 @endphp
 
 <article class="min-w-0">
-    <a href="{{ $bookUrl }}" class="group block">
+    <a href="{{ url('/book/' . data_get($book, 'id')) }}" class="group block">
         <div class="flex aspect-3/4 items-center justify-center overflow-hidden rounded-sm border border-stone-200 bg-[#e8e0d4] shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-lg">
             @if($bookCover)
                 <img src="{{ asset($bookCover) }}" alt="Sampul {{ $bookTitle }}" class="h-full w-full object-cover" onerror="this.style.display='none';">

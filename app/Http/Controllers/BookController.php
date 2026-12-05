@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
+    public function book(Book $book) {
+        return view('book.book', compact('book'));
+    }
+
     public function bookCatalog() {
         $books = Book::all();
         return view('book.catalog', compact('books'));

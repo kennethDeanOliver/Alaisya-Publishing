@@ -16,7 +16,7 @@
     <div class="mt-6 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
         @forelse($books as $book)
             <article class="min-w-0">
-                <a href="{{ url('/buku/' . data_get($book, 'id')) }}" class="group block">
+                <a href="{{ url('/book/' . data_get($book, 'id')) }}" class="group block">
                     <div class="flex aspect-3/4 items-center justify-center overflow-hidden border border-stone-200 bg-[#e8e0d4] shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-lg">
                         @if(data_get($book, 'cover'))
                             <img src="{{ asset(data_get($book, 'cover')) }}" alt="Sampul {{ data_get($book, 'title') }}" class="h-full w-full object-cover">

@@ -18,7 +18,6 @@
 @section('title', $title . ' | Artikel Alaisya Publishing')
 
 @section('content')
-{{-- Article heading --}}
 <section class="border-b border-stone-200 bg-[#f4eee5]">
     <div class="mx-auto max-w-4xl px-6 py-10 md:py-14">
         <div class="mb-8 flex flex-wrap items-center gap-2 text-xs text-stone-500">
@@ -117,6 +116,144 @@
                 <a href="{{ url('/publishing') }}" class="mt-6 inline-flex rounded-lg bg-[#f7f2e9] px-5 py-3 text-sm font-semibold text-[#19372c] transition hover:bg-white">Pelajari Prosesnya →</a>
             </div>
         </aside>
+    </div>
+</section>
+
+@php
+    $comments = $comments ?? [
+        [
+            'name' => 'Andi Pratama',
+            'date' => '15 November 2025',
+            'comment' => 'Artikel yang sangat menarik! Penjelasannya mudah dipahami dan memberikan perspektif baru.',
+        ],
+        [
+            'name' => 'Dewi Anggraini',
+            'date' => '12 November 2025',
+            'comment' => 'Saya sangat setuju dengan pembahasannya. Semoga ada artikel menarik lainnya seperti ini.',
+        ],
+        [
+            'name' => 'Budi Santoso',
+            'date' => '8 November 2025',
+            'comment' => 'Terima kasih sudah membagikan informasi ini. Sangat bermanfaat!',
+        ],
+    ];
+@endphp
+
+<section id="comments" class="border-t border-stone-200 bg-[#faf8f5]">
+    <div class="mx-auto max-w-5xl px-6 py-12 md:py-16">
+
+        <div class="mb-8">
+            <p class="text-xs font-semibold uppercase tracking-[.18em] text-[#98764f]">
+                Diskusi Pembaca
+            </p>
+
+            <h2 class="mt-2 font-serif text-3xl font-semibold text-stone-900">
+                Komentar
+            </h2>
+
+            <p class="mt-2 text-sm text-stone-500">
+                Bagikan pendapat dan tanggapan Anda mengenai artikel ini.
+            </p>
+        </div>
+
+        <div class="rounded-xl border border-stone-200 bg-white p-6 shadow-sm md:p-8">
+            <h3 class="font-serif text-xl font-semibold text-stone-900">
+                Tinggalkan Komentar
+            </h3>
+
+            <p class="mt-2 text-sm text-stone-500">
+                Kami ingin mendengar pendapat Anda!
+            </p>
+
+            <form class="mt-6 grid gap-5 sm:grid-cols-2">
+                
+                <div class="sm:col-span-2">
+                    <label for="comment"
+                           class="mb-2 block text-xs font-semibold text-stone-700">
+                        Komentar *
+                    </label>
+
+                    <textarea
+                        id="comment"
+                        name="comment"
+                        rows="5"
+                        placeholder="Tuliskan pendapat Anda mengenai artikel ini..."
+                        required
+                        class="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
+                    ></textarea>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <button
+                        type="button"
+                        class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#10291f]"
+                    >
+                        Kirim Komentar →
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="mt-10">
+
+            <div class="mb-6 flex items-center justify-between">
+                <h3 class="font-serif text-xl font-semibold text-stone-900">
+                    Komentar Pembaca
+                </h3>
+
+                <span class="text-xs text-stone-500">
+                    {{ count($comments) }} komentar
+                </span>
+            </div>
+
+            <div class="space-y-4">
+
+                @forelse($comments as $comment)
+                    <article class="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eee9e1] font-serif text-lg font-semibold text-[#8b6c45]">
+                                {{ strtoupper(substr(data_get($comment, 'name', 'P'), 0, 1)) }}
+                            </div>
+
+                            <div class="min-w-0 flex-1">
+
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-sm font-semibold text-stone-900">
+                                        {{ data_get($comment, 'name') }}
+                                    </h4>
+
+                                    <time class="text-xs text-stone-400">
+                                        {{ data_get($comment, 'date') }}
+                                    </time>
+                                </div>
+
+                                <p class="mt-3 text-sm leading-7 text-stone-600">
+                                    {{ data_get($comment, 'comment') }}
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </article>
+
+                @empty
+                    <div class="rounded-xl border border-dashed border-stone-300 bg-white py-12 text-center">
+                        <h4 class="font-serif text-xl text-stone-700">
+                            Belum Ada Komentar
+                        </h4>
+
+                        <p class="mt-2 text-sm text-stone-500">
+                            Jadilah orang pertama yang memberikan komentar!
+                        </p>
+                    </div>
+                @endforelse
+
+            </div>
+        </div>
+
     </div>
 </section>
 @endsection

@@ -14,4 +14,9 @@ class Book extends Model
         'price',
         'cover'
     ];
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class)->latest();
+    }
 }

@@ -120,23 +120,25 @@
 </section>
 
 @php
-    $comments = $comments ?? [
-        [
-            'name' => 'Andi Pratama',
-            'date' => '15 November 2025',
-            'comment' => 'Artikel yang sangat menarik! Penjelasannya mudah dipahami dan memberikan perspektif baru.',
-        ],
-        [
-            'name' => 'Dewi Anggraini',
-            'date' => '12 November 2025',
-            'comment' => 'Saya sangat setuju dengan pembahasannya. Semoga ada artikel menarik lainnya seperti ini.',
-        ],
-        [
-            'name' => 'Budi Santoso',
-            'date' => '8 November 2025',
-            'comment' => 'Terima kasih sudah membagikan informasi ini. Sangat bermanfaat!',
-        ],
-    ];
+    if (!isset($comments)) {
+        $comments = [
+            [
+                'name' => 'Andi Pratama',
+                'date' => '15 November 2025',
+                'comment' => 'Artikel yang sangat menarik! Penjelasannya mudah dipahami dan memberikan perspektif baru.',
+            ],
+            [
+                'name' => 'Dewi Anggraini',
+                'date' => '12 November 2025',
+                'comment' => 'Saya sangat setuju dengan pembahasannya. Semoga ada artikel menarik lainnya seperti ini.',
+            ],
+            [
+                'name' => 'Budi Santoso',
+                'date' => '8 November 2025',
+                'comment' => 'Terima kasih sudah membagikan informasi ini. Sangat bermanfaat!',
+            ],
+        ];
+    }
 @endphp
 
 <section id="comments" class="border-t border-stone-200 bg-[#faf8f5]">
@@ -165,11 +167,36 @@
                 Kami ingin mendengar pendapat Anda!
             </p>
 
-            <form class="mt-6 grid gap-5 sm:grid-cols-2">
-                
+            @if(session('success'))
+                <div class="mt-5 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form method="POST" action="{{ url('/articles/' . $slug . '/comments') }}" class="mt-6 grid gap-5 sm:grid-cols-2">
+                @csrf
+
                 <div class="sm:col-span-2">
-                    <label for="comment"
-                           class="mb-2 block text-xs font-semibold text-stone-700">
+                    <label for="name" class="mb-2 block text-xs font-semibold text-stone-700">
+                        Nama *
+                    </label>
+
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value="{{ old('name') }}"
+                        placeholder="Masukkan nama Anda..."
+                        required
+                        class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
+                    >
+                    @error('name')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label for="comment" class="mb-2 block text-xs font-semibold text-stone-700">
                         Komentar *
                     </label>
 
@@ -180,12 +207,15 @@
                         placeholder="Tuliskan pendapat Anda mengenai artikel ini..."
                         required
                         class="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
-                    ></textarea>
+                    >{{ old('comment') }}</textarea>
+                    @error('comment')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div class="sm:col-span-2">
                     <button
-                        type="button"
+                        type="submit"
                         class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#10291f]"
                     >
                         Kirim Komentar →

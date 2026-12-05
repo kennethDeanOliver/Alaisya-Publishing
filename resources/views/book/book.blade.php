@@ -47,26 +47,28 @@
 </section>
 
 @php
-    $reviews = $reviews ?? [
-        [
-            'name' => 'Andi Pratama',
-            'rating' => 5,
-            'date' => '15 November 2025',
-            'comment' => 'Buku yang sangat menarik dan mudah dipahami. Penjelasannya runtut dan memberikan banyak wawasan baru.',
-        ],
-        [
-            'name' => 'Dewi Anggraini',
-            'rating' => 4,
-            'date' => '10 November 2025',
-            'comment' => 'Kontennya bagus dan bermanfaat. Beberapa bagian cukup padat, tetapi secara keseluruhan saya menikmati buku ini.',
-        ],
-        [
-            'name' => 'Budi Santoso',
-            'rating' => 5,
-            'date' => '2 November 2025',
-            'comment' => 'Sangat direkomendasikan! Kualitas buku bagus dan isinya sesuai dengan ekspektasi saya.',
-        ],
-    ];
+    if (!isset($reviews)) {
+        $reviews = [
+            [
+                'name' => 'Andi Pratama',
+                'rating' => 5,
+                'date' => '15 November 2025',
+                'comment' => 'Buku yang sangat menarik dan mudah dipahami. Penjelasannya runtut dan memberikan banyak wawasan baru.',
+            ],
+            [
+                'name' => 'Dewi Anggraini',
+                'rating' => 4,
+                'date' => '10 November 2025',
+                'comment' => 'Kontennya bagus dan bermanfaat. Beberapa bagian cukup padat, tetapi secara keseluruhan saya menikmati buku ini.',
+            ],
+            [
+                'name' => 'Budi Santoso',
+                'rating' => 5,
+                'date' => '2 November 2025',
+                'comment' => 'Sangat direkomendasikan! Kualitas buku bagus dan isinya sesuai dengan ekspektasi saya.',
+            ],
+        ];
+    }
 
     $reviewCollection = collect($reviews);
     $totalReviews = $reviewCollection->count();
@@ -138,6 +140,93 @@
                 @endfor
 
             </div>
+        </div>
+
+        <div class="mt-10 rounded-xl border border-stone-200 bg-white p-6 shadow-sm md:p-8">
+            <h3 class="font-serif text-xl font-semibold text-stone-900">
+                Tulis Ulasan
+            </h3>
+
+            <p class="mt-2 text-sm text-stone-500">
+                Bagikan pengalaman Anda setelah membaca buku ini.
+            </p>
+
+            @if(session('success'))
+                <div class="mt-5 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            <form method="POST" action="{{ url('/book/' . data_get($book, 'id') . '/reviews') }}" class="mt-6 grid gap-5 sm:grid-cols-2">
+                @csrf
+
+                <div>
+                    <label for="name" class="mb-2 block text-xs font-semibold text-stone-700">
+                        Nama *
+                    </label>
+
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value="{{ old('name') }}"
+                        placeholder="Masukkan nama Anda..."
+                        required
+                        class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
+                    >
+                    @error('name')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="rating" class="mb-2 block text-xs font-semibold text-stone-700">
+                        Rating *
+                    </label>
+
+                    <select
+                        id="rating"
+                        name="rating"
+                        required
+                        class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
+                    >
+                        <option value="">Pilih rating</option>
+                        @for($i = 5; $i >= 1; $i--)
+                            <option value="{{ $i }}" @selected(old('rating') == $i)>{{ $i }} ★</option>
+                        @endfor
+                    </select>
+                    @error('rating')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label for="comment" class="mb-2 block text-xs font-semibold text-stone-700">
+                        Ulasan *
+                    </label>
+
+                    <textarea
+                        id="comment"
+                        name="comment"
+                        rows="4"
+                        placeholder="Tuliskan ulasan Anda mengenai buku ini..."
+                        required
+                        class="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
+                    >{{ old('comment') }}</textarea>
+                    @error('comment')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="sm:col-span-2">
+                    <button
+                        type="submit"
+                        class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#10291f]"
+                    >
+                        Kirim Ulasan →
+                    </button>
+                </div>
+            </form>
         </div>
 
         <div class="mt-10">

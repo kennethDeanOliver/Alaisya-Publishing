@@ -19,6 +19,9 @@ class DatabaseSeeder extends Seeder
             BookSeeder::class,
             AuthorSeeder::class,
             ArticleSeeder::class,
+            
+            CommentSeeder::class,
+            ReviewSeeder::class,
         ]);
     }
 }

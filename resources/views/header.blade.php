@@ -68,8 +68,8 @@
 
                 <a href="{{ url('/') }}" class="text-[#244536]">Beranda</a>
                 <a href="{{ url('/catalog') }}" class="text-stone-700">Katalog Buku</a>
-                <span class="text-stone-400" aria-disabled="true">Layanan</span>
-                <span class="text-stone-400" aria-disabled="true">Terbitkan Buku</span>
+                <a href="{{ url('/services') }}" class="text-stone-700">Layanan</a>
+                <a href="{{ url('/publishing') }}" class="text-stone-700">Terbitkan Buku</a>
                 <a href="{{ url('/authors') }}" class="text-stone-700">Penulis</a>
                 <a href="{{ url('/articles') }}" class="text-stone-700">Artikel</a>
                 <a href="{{ url('/about') }}" class="text-stone-700">Tentang Kami</a>

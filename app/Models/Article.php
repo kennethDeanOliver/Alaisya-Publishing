@@ -22,4 +22,10 @@ class Article extends Model
     protected $casts = [
         'featured' => 'boolean',
     ];
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class)->latest();
+    }
 }
+

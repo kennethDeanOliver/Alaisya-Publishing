@@ -15,7 +15,7 @@ class ArticleController extends Controller
 
     public function article(Article $article)
     {
-        $comments = $article->comments;
+        $comments = $article->comments()->with('user')->get();
         return view('article.article', compact('article', 'comments'));
     }
 }

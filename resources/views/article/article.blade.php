@@ -119,28 +119,6 @@
     </div>
 </section>
 
-@php
-    if (!isset($comments)) {
-        $comments = [
-            [
-                'name' => 'Andi Pratama',
-                'date' => '15 November 2025',
-                'comment' => 'Artikel yang sangat menarik! Penjelasannya mudah dipahami dan memberikan perspektif baru.',
-            ],
-            [
-                'name' => 'Dewi Anggraini',
-                'date' => '12 November 2025',
-                'comment' => 'Saya sangat setuju dengan pembahasannya. Semoga ada artikel menarik lainnya seperti ini.',
-            ],
-            [
-                'name' => 'Budi Santoso',
-                'date' => '8 November 2025',
-                'comment' => 'Terima kasih sudah membagikan informasi ini. Sangat bermanfaat!',
-            ],
-        ];
-    }
-@endphp
-
 <section id="comments" class="border-t border-stone-200 bg-[#faf8f5]">
     <div class="mx-auto max-w-5xl px-6 py-12 md:py-16">
 
@@ -173,56 +151,83 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ url('/articles/' . $slug . '/comments') }}" class="mt-6 grid gap-5 sm:grid-cols-2">
-                @csrf
+            @auth
+                <p class="mt-3 text-sm text-stone-500">
+                    Menulis komentar sebagai
+                    <span class="font-semibold text-[#244536]">
+                        {{ auth()->user()->name }}
+                    </span>
+                </p>
 
-                <div class="sm:col-span-2">
-                    <label for="name" class="mb-2 block text-xs font-semibold text-stone-700">
-                        Nama *
-                    </label>
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                    action="{{ url('/articles/' . $slug . '/comments') }}"
+                    class="mt-6 grid gap-5 sm:grid-cols-2"
+                >
+                    @csrf
 
-                    <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        value="{{ old('name') }}"
-                        placeholder="Masukkan nama Anda..."
-                        required
-                        class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
+                    <div class="sm:col-span-2">
+                        <label for="comment" class="mb-2 block text-xs font-semibold text-stone-700">
+                            Komentar *
+                        </label>
+
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan pendapat Anda mengenai artikel ini..."
+                            class="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm"
+                        >{{ old('comment') }}</textarea>
+
+                        @error('comment')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label for="image" class="mb-2 block text-xs font-semibold text-stone-700">
+                            Foto Pendukung (Opsional)
+                        </label>
+
+                        <input
+                            id="image"
+                            name="image"
+                            type="file"
+                            accept=".jpg,.jpeg,.png,.webp"
+                            class="block w-full rounded-lg border border-stone-300 bg-white text-sm file:mr-4 file:border-0 file:bg-[#19372c] file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white"
+                        >
+
+                        @error('image')
+                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <button
+                            type="submit"
+                            class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#10291f]"
+                        >
+                            Kirim Komentar →
+                        </button>
+                    </div>
+                </form>
+
+            @else
+                <div class="mt-6 rounded-lg border border-stone-200 bg-[#faf8f5] p-5">
+                    <p class="text-sm text-stone-600">
+                        Anda harus masuk ke akun terlebih dahulu untuk memberikan komentar.
+                    </p>
+
+                    <a
+                        href="{{ url('/login') }}"
+                        class="mt-4 inline-flex rounded-lg bg-[#19372c] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#10291f]"
                     >
-                    @error('name')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
+                        Masuk untuk Berkomentar →
+                    </a>
                 </div>
-
-                <div class="sm:col-span-2">
-                    <label for="comment" class="mb-2 block text-xs font-semibold text-stone-700">
-                        Komentar *
-                    </label>
-
-                    <textarea
-                        id="comment"
-                        name="comment"
-                        rows="5"
-                        placeholder="Tuliskan pendapat Anda mengenai artikel ini..."
-                        required
-                        class="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm outline-none transition focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10"
-                    >{{ old('comment') }}</textarea>
-                    @error('comment')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div class="sm:col-span-2">
-                    <button
-                        type="submit"
-                        class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#10291f]"
-                    >
-                        Kirim Komentar →
-                    </button>
-                </div>
-
-            </form>
+            @endauth
         </div>
 
         <div class="mt-10">
@@ -245,14 +250,14 @@
                         <div class="flex items-start gap-4">
 
                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eee9e1] font-serif text-lg font-semibold text-[#8b6c45]">
-                                {{ strtoupper(substr(data_get($comment, 'name', 'P'), 0, 1)) }}
+                                {{ strtoupper(substr($comment->user?->name ?? 'P', 0, 1)) }}
                             </div>
 
                             <div class="min-w-0 flex-1">
 
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <h4 class="text-sm font-semibold text-stone-900">
-                                        {{ data_get($comment, 'name') }}
+                                        {{ $comment->user?->name ?? 'Pengguna terdahulu' }}
                                     </h4>
 
                                     <time class="text-xs text-stone-400">
@@ -264,9 +269,120 @@
                                     {{ data_get($comment, 'comment') }}
                                 </p>
 
+                                @if(data_get($comment, 'image'))
+                                    <div class="mt-5 overflow-hidden rounded-lg border border-stone-200 bg-[#faf8f5]">
+                                        <img
+                                            src="{{ asset('images/' . $comment->image) }}"
+                                            alt="Foto komentar dari {{ $comment->user?->name ?? 'Pengguna terdahulu' }}"
+                                            loading="lazy"
+                                            class="max-h-80 w-full object-contain"
+                                        >
+                                    </div>
+                                @endif
+
                             </div>
                         </div>
 
+                        @if(
+                            auth()->check() &&
+                            (int) auth()->id() === (int) data_get($comment, 'user_id')
+                        )
+                            <div class="mt-5 border-t border-stone-100 pt-4">
+
+                                <details>
+                                    <summary class="cursor-pointer text-xs font-semibold text-[#244536] transition hover:text-[#98764f]">
+                                        Edit Komentar
+                                    </summary>
+
+                                    <form
+                                        action="{{ route('comments.update', [
+                                            'article' => $slug,
+                                            'comment' => data_get($comment, 'id')
+                                        ]) }}"
+                                        method="POST"
+                                        enctype="multipart/form-data"
+                                        class="mt-5 grid gap-4"
+                                    >
+                                        @csrf
+                                        @method('PUT')
+
+                                        <div>
+                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                Komentar *
+                                            </label>
+
+                                            <textarea
+                                                name="comment"
+                                                rows="4"
+                                                required
+                                                class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm"
+                                            >{{ old('comment', data_get($comment, 'comment')) }}</textarea>
+
+                                            @error('comment')
+                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <div>
+                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                Ganti Foto (Opsional)
+                                            </label>
+
+                                            <input
+                                                type="file"
+                                                name="image"
+                                                accept=".jpg,.jpeg,.png,.webp"
+                                                class="block w-full rounded-lg border border-stone-300 bg-white text-sm file:mr-4 file:border-0 file:bg-[#19372c] file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white"
+                                            >
+
+                                            @if(data_get($comment, 'image'))
+                                                <label class="mt-3 flex items-center gap-2 text-xs text-stone-600">
+                                                    <input
+                                                        type="checkbox"
+                                                        name="remove_image"
+                                                        value="1"
+                                                        class="rounded border-stone-300 text-[#19372c] focus:ring-[#315b45]"
+                                                    >
+                                                    Hapus foto saat ini
+                                                </label>
+                                            @endif
+
+                                            @error('image')
+                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                            @enderror
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            class="rounded-lg bg-[#19372c] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#10291f]"
+                                        >
+                                            Simpan Perubahan
+                                        </button>
+                                    </form>
+                                </details>
+
+                                <form
+                                    action="{{ route('comments.destroy', [
+                                        'article' => $slug,
+                                        'comment' => data_get($comment, 'id')
+                                    ]) }}"
+                                    method="POST"
+                                    class="mt-4"
+                                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus komentar ini?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="text-xs font-semibold text-red-600 transition hover:text-red-800"
+                                    >
+                                        Hapus Komentar
+                                    </button>
+                                </form>
+
+                            </div>
+                        @endif
                     </article>
 
                 @empty

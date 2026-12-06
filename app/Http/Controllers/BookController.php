@@ -9,7 +9,7 @@ class BookController extends Controller
 {
     public function book(Book $book)
     {
-        $reviews = $book->reviews;
+        $reviews = $book->reviews()->with('user')->get();
         return view('book.book', compact('book', 'reviews'));
     }
 

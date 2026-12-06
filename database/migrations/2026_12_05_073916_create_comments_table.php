@@ -11,9 +11,10 @@ return new class extends Migration
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('article_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('date');
             $table->text('comment');
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

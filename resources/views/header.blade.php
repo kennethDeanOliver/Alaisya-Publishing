@@ -56,15 +56,48 @@
 
             </nav>
 
-            <a href="mailto:alaisyaacademy@gmail.com"
-            class="hidden shrink-0 rounded-full bg-[#19372c] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#10291f] sm:inline-flex">
+            <div class="flex shrink-0 items-center gap-3">
+            <a
+                href="mailto:alaisyaacademy@gmail.com"
+                class="hidden rounded-full bg-[#19372c] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#10291f] sm:inline-flex"
+            >
                 Hubungi Kami
             </a>
+
+            @guest
+                <a
+                    href="{{ url('/login') }}"
+                    class="inline-flex rounded-full border border-[#19372c] px-4 py-2.5 text-xs font-semibold text-[#19372c] transition hover:bg-[#19372c] hover:text-white"
+                >
+                    Masuk
+                </a>
+            @endguest
+
+            @auth
+                <div class="min-w-0 text-right leading-tight">
+                    <p class="max-w-24 truncate text-xs font-semibold text-[#244536] sm:max-w-36">
+                        {{ auth()->user()->name }}
+                    </p>
+                    <p class="hidden max-w-40 truncate text-[11px] text-stone-500 sm:block">
+                        {{ auth()->user()->email }}
+                    </p>
+                </div>
+
+                <form action="{{ url('/logout') }}" method="POST">
+                    @csrf
+                    <button
+                        type="submit"
+                        class="inline-flex rounded-full border border-stone-300 px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                    >
+                        Keluar
+                    </button>
+                </form>
+            @endauth
 
         </div>
 
         <div class="border-t border-stone-200 px-6 py-3 lg:hidden">
-            <nav class="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-3 text-xs font-medium">
+            <nav class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium">
 
                 <a href="{{ url('/') }}" class="text-[#244536]">Beranda</a>
                 <a href="{{ url('/catalog') }}" class="text-stone-700">Katalog Buku</a>
@@ -73,6 +106,39 @@
                 <a href="{{ url('/authors') }}" class="text-stone-700">Penulis</a>
                 <a href="{{ url('/articles') }}" class="text-stone-700">Artikel</a>
                 <a href="{{ url('/about') }}" class="text-stone-700">Tentang Kami</a>
+
+                @guest
+                    <a
+                        href="{{ url('/login') }}"
+                        class="inline-flex rounded-full border border-[#19372c] px-4 py-2 font-semibold text-[#19372c] transition hover:bg-[#19372c] hover:text-white"
+                    >
+                        Masuk
+                    </a>
+                @endguest
+
+                @auth
+                    <div class="flex items-center gap-3">
+                        <div class="max-w-40 leading-tight">
+                            <p class="truncate font-semibold text-[#244536]">
+                                {{ auth()->user()->name }}
+                            </p>
+                            <p class="truncate text-[11px] text-stone-500">
+                                {{ auth()->user()->email }}
+                            </p>
+                        </div>
+
+                        <form action="{{ url('/logout') }}" method="POST">
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="inline-flex rounded-full border border-stone-300 px-4 py-2 font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                            >
+                                Keluar
+                            </button>
+                        </form>
+                    </div>
+                @endauth
 
             </nav>
         </div>

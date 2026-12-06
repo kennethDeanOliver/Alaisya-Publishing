@@ -11,10 +11,11 @@ return new class extends Migration
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
             $table->foreignId('book_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->unsignedTinyInteger('rating'); // 1 to 5
             $table->string('date');
             $table->text('comment');
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

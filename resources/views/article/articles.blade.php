@@ -109,6 +109,5 @@
         @endforelse
     </div>
 
-    {{-- Static pagination styling for the assignment mockup --}}
 
 @endsection

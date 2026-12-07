@@ -249,6 +249,11 @@
             <div class="grid gap-5 md:grid-cols-2">
 
                 @forelse($reviews as $review)
+                    @php
+                        $isOwner = auth()->check() && (int) auth()->id() === (int) data_get($review, 'user_id');
+                        $isAdmin = auth()->check() && auth()->user()->isAdmin();
+                    @endphp
+
                     <article class="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
 
                         <div class="flex items-start justify-between gap-4">
@@ -290,108 +295,107 @@
                             </div>
                         @endif
                         
-                        @if(
-                            auth()->check() &&
-                            (int) auth()->id() === (int) data_get($review, 'user_id')
-                        )
+                        @if($isOwner || $isAdmin)
                             <div class="mt-6 border-t border-stone-100 pt-4">
 
-                                <details>
-                                    <summary class="cursor-pointer text-xs font-semibold text-[#244536] transition hover:text-[#98764f]">
-                                        Edit Ulasan
-                                    </summary>
+                                @if($isOwner)
+                                    <details>
+                                        <summary class="cursor-pointer text-xs font-semibold text-[#244536] transition hover:text-[#98764f]">
+                                            Edit Ulasan
+                                        </summary>
 
-                                    <form
-                                        action="{{ route('reviews.update', [
-                                            'book' => data_get($book, 'id'),
-                                            'review' => data_get($review, 'id')
-                                        ]) }}"
-                                        method="POST"
-                                        enctype="multipart/form-data"
-                                        class="mt-5 grid gap-4"
-                                    >
-                                        @csrf
-                                        @method('PUT')
-
-                                        <div>
-                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
-                                                Rating *
-                                            </label>
-
-                                            <select
-                                                name="rating"
-                                                required
-                                                class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm"
-                                            >
-                                                @for($i = 5; $i >= 1; $i--)
-                                                    <option
-                                                        value="{{ $i }}"
-                                                        @selected(old('rating', data_get($review, 'rating')) == $i)
-                                                    >
-                                                        {{ $i }} ★
-                                                    </option>
-                                                @endfor
-                                            </select>
-
-                                            @error('rating')
-                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                            @enderror
-                                        </div>
-
-                                        <div>
-                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
-                                                Ulasan *
-                                            </label>
-
-                                            <textarea
-                                                name="comment"
-                                                rows="4"
-                                                required
-                                                class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm"
-                                            >{{ old('comment', data_get($review, 'comment')) }}</textarea>
-
-                                            @error('comment')
-                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                            @enderror
-                                        </div>
-
-                                        <div>
-                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
-                                                Ganti Foto (Opsional)
-                                            </label>
-
-                                            <input
-                                                type="file"
-                                                name="image"
-                                                accept=".jpg,.jpeg,.png,.webp"
-                                                class="block w-full rounded-lg border border-stone-300 bg-white text-sm file:mr-4 file:border-0 file:bg-[#19372c] file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white"
-                                            >
-
-                                            @if(data_get($review, 'image'))
-                                                <label class="mt-3 flex items-center gap-2 text-xs text-stone-600">
-                                                    <input
-                                                        type="checkbox"
-                                                        name="remove_image"
-                                                        value="1"
-                                                        class="rounded border-stone-300 text-[#19372c] focus:ring-[#315b45]"
-                                                    >
-                                                    Hapus foto saat ini
-                                                </label>
-                                            @endif
-
-                                            @error('image')
-                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                            @enderror
-                                        </div>
-
-                                        <button
-                                            type="submit"
-                                            class="rounded-lg bg-[#19372c] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#10291f]"
+                                        <form
+                                            action="{{ route('reviews.update', [
+                                                'book' => data_get($book, 'id'),
+                                                'review' => data_get($review, 'id')
+                                            ]) }}"
+                                            method="POST"
+                                            enctype="multipart/form-data"
+                                            class="mt-5 grid gap-4"
                                         >
-                                            Simpan Perubahan
-                                        </button>
-                                    </form>
-                                </details>
+                                            @csrf
+                                            @method('PUT')
+
+                                            <div>
+                                                <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                    Rating *
+                                                </label>
+
+                                                <select
+                                                    name="rating"
+                                                    required
+                                                    class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm"
+                                                >
+                                                    @for($i = 5; $i >= 1; $i--)
+                                                        <option
+                                                            value="{{ $i }}"
+                                                            @selected(old('rating', data_get($review, 'rating')) == $i)
+                                                        >
+                                                            {{ $i }} ★
+                                                        </option>
+                                                    @endfor
+                                                </select>
+
+                                                @error('rating')
+                                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+
+                                            <div>
+                                                <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                    Ulasan *
+                                                </label>
+
+                                                <textarea
+                                                    name="comment"
+                                                    rows="4"
+                                                    required
+                                                    class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm"
+                                                >{{ old('comment', data_get($review, 'comment')) }}</textarea>
+
+                                                @error('comment')
+                                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+
+                                            <div>
+                                                <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                    Ganti Foto (Opsional)
+                                                </label>
+
+                                                <input
+                                                    type="file"
+                                                    name="image"
+                                                    accept=".jpg,.jpeg,.png,.webp"
+                                                    class="block w-full rounded-lg border border-stone-300 bg-white text-sm file:mr-4 file:border-0 file:bg-[#19372c] file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white"
+                                                >
+
+                                                @if(data_get($review, 'image'))
+                                                    <label class="mt-3 flex items-center gap-2 text-xs text-stone-600">
+                                                        <input
+                                                            type="checkbox"
+                                                            name="remove_image"
+                                                            value="1"
+                                                            class="rounded border-stone-300 text-[#19372c] focus:ring-[#315b45]"
+                                                        >
+                                                        Hapus foto saat ini
+                                                    </label>
+                                                @endif
+
+                                                @error('image')
+                                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                class="rounded-lg bg-[#19372c] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#10291f]"
+                                            >
+                                                Simpan Perubahan
+                                            </button>
+                                        </form>
+                                    </details>
+                                @endif
 
                                 <form
                                     action="{{ route('reviews.destroy', [
@@ -399,7 +403,7 @@
                                         'review' => data_get($review, 'id')
                                     ]) }}"
                                     method="POST"
-                                    class="mt-4"
+                                    class="{{ $isOwner ? 'mt-4' : '' }}"
                                     onsubmit="return confirm('Apakah Anda yakin ingin menghapus ulasan ini?')"
                                 >
                                     @csrf
@@ -409,7 +413,7 @@
                                         type="submit"
                                         class="text-xs font-semibold text-red-600 transition hover:text-red-800"
                                     >
-                                        Hapus Ulasan
+                                        Hapus Ulasan {{ $isAdmin && !$isOwner ? '(Admin)' : '' }}
                                     </button>
                                 </form>
 

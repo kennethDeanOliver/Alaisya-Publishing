@@ -69,22 +69,21 @@ class CommentController extends Controller
     }
 
     public function destroy(Request $request, Article $article, Comment $comment)
-    {
-        $comment = $article->comments()
-            ->whereKey($comment->id)
-            ->firstOrFail();
+{
+    $comment = $article->comments()
+        ->whereKey($comment->id)
+        ->firstOrFail();
 
-        abort_unless(
-            (int) $comment->user_id === (int) $request->user()->id,
-            403
-        );
+    abort_unless(
+        $request->user()->isAdmin() || (int) $comment->user_id === (int) $request->user()->id,
+        403
+    );
 
-        if ($comment->image) {
-            Storage::disk('public')->delete($comment->image);
-        }
-
-        $comment->delete();
-
-        return back()->with('success', 'Komentar berhasil dihapus.');
+    if ($comment->image) {
+        Storage::disk('public')->delete($comment->image);
     }
-}
+
+    $comment->delete();
+
+    return back()->with('success', 'Komentar berhasil dihapus.');
+}}

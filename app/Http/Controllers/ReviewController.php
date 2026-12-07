@@ -73,22 +73,22 @@ class ReviewController extends Controller
     }
 
     public function destroy(Request $request, Book $book, Review $review)
-    {
-        $review = $book->reviews()
-            ->whereKey($review->id)
-            ->firstOrFail();
+{
+    $review = $book->reviews()
+        ->whereKey($review->id)
+        ->firstOrFail();
 
-        abort_unless(
-            (int) $review->user_id === (int) $request->user()->id,
-            403
-        );
+    abort_unless(
+        $request->user()->isAdmin() || (int) $review->user_id === (int) $request->user()->id,
+        403
+    );
 
-        if ($review->image) {
-            Storage::disk('public')->delete($review->image);
-        }
-
-        $review->delete();
-
-        return back()->with('success', 'Ulasan berhasil dihapus.');
+    if ($review->image) {
+        Storage::disk('public')->delete($review->image);
     }
+
+    $review->delete();
+
+    return back()->with('success', 'Ulasan berhasil dihapus.');
+}
 }

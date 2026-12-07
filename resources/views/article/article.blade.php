@@ -245,6 +245,11 @@
             <div class="space-y-4">
 
                 @forelse($comments as $comment)
+                    @php
+                        $isOwner = auth()->check() && (int) auth()->id() === (int) data_get($comment, 'user_id');
+                        $isAdmin = auth()->check() && auth()->user()->isAdmin();
+                    @endphp
+
                     <article class="rounded-xl border border-stone-200 bg-white p-6 shadow-sm">
 
                         <div class="flex items-start gap-4">
@@ -283,83 +288,82 @@
                             </div>
                         </div>
 
-                        @if(
-                            auth()->check() &&
-                            (int) auth()->id() === (int) data_get($comment, 'user_id')
-                        )
+                        @if($isOwner || $isAdmin)
                             <div class="mt-5 border-t border-stone-100 pt-4">
 
-                                <details>
-                                    <summary class="cursor-pointer text-xs font-semibold text-[#244536] transition hover:text-[#98764f]">
-                                        Edit Komentar
-                                    </summary>
+                                @if($isOwner)
+                                    <details>
+                                        <summary class="cursor-pointer text-xs font-semibold text-[#244536] transition hover:text-[#98764f]">
+                                            Edit Komentar
+                                        </summary>
 
-                                    <form
-                                        action="{{ route('comments.update', [
-                                            'article' => $slug,
-                                            'comment' => data_get($comment, 'id')
-                                        ]) }}"
-                                        method="POST"
-                                        enctype="multipart/form-data"
-                                        class="mt-5 grid gap-4"
-                                    >
-                                        @csrf
-                                        @method('PUT')
-
-                                        <div>
-                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
-                                                Komentar *
-                                            </label>
-
-                                            <textarea
-                                                name="comment"
-                                                rows="4"
-                                                required
-                                                class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm"
-                                            >{{ old('comment', data_get($comment, 'comment')) }}</textarea>
-
-                                            @error('comment')
-                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                            @enderror
-                                        </div>
-
-                                        <div>
-                                            <label class="mb-2 block text-xs font-semibold text-stone-700">
-                                                Ganti Foto (Opsional)
-                                            </label>
-
-                                            <input
-                                                type="file"
-                                                name="image"
-                                                accept=".jpg,.jpeg,.png,.webp"
-                                                class="block w-full rounded-lg border border-stone-300 bg-white text-sm file:mr-4 file:border-0 file:bg-[#19372c] file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white"
-                                            >
-
-                                            @if(data_get($comment, 'image'))
-                                                <label class="mt-3 flex items-center gap-2 text-xs text-stone-600">
-                                                    <input
-                                                        type="checkbox"
-                                                        name="remove_image"
-                                                        value="1"
-                                                        class="rounded border-stone-300 text-[#19372c] focus:ring-[#315b45]"
-                                                    >
-                                                    Hapus foto saat ini
-                                                </label>
-                                            @endif
-
-                                            @error('image')
-                                                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                                            @enderror
-                                        </div>
-
-                                        <button
-                                            type="submit"
-                                            class="rounded-lg bg-[#19372c] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#10291f]"
+                                        <form
+                                            action="{{ route('comments.update', [
+                                                'article' => $slug,
+                                                'comment' => data_get($comment, 'id')
+                                            ]) }}"
+                                            method="POST"
+                                            enctype="multipart/form-data"
+                                            class="mt-5 grid gap-4"
                                         >
-                                            Simpan Perubahan
-                                        </button>
-                                    </form>
-                                </details>
+                                            @csrf
+                                            @method('PUT')
+
+                                            <div>
+                                                <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                    Komentar *
+                                                </label>
+
+                                                <textarea
+                                                    name="comment"
+                                                    rows="4"
+                                                    required
+                                                    class="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm"
+                                                >{{ old('comment', data_get($comment, 'comment')) }}</textarea>
+
+                                                @error('comment')
+                                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+
+                                            <div>
+                                                <label class="mb-2 block text-xs font-semibold text-stone-700">
+                                                    Ganti Foto (Opsional)
+                                                </label>
+
+                                                <input
+                                                    type="file"
+                                                    name="image"
+                                                    accept=".jpg,.jpeg,.png,.webp"
+                                                    class="block w-full rounded-lg border border-stone-300 bg-white text-sm file:mr-4 file:border-0 file:bg-[#19372c] file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white"
+                                                >
+
+                                                @if(data_get($comment, 'image'))
+                                                    <label class="mt-3 flex items-center gap-2 text-xs text-stone-600">
+                                                        <input
+                                                            type="checkbox"
+                                                            name="remove_image"
+                                                            value="1"
+                                                            class="rounded border-stone-300 text-[#19372c] focus:ring-[#315b45]"
+                                                        >
+                                                        Hapus foto saat ini
+                                                    </label>
+                                                @endif
+
+                                                @error('image')
+                                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                                @enderror
+                                            </div>
+
+                                            <button
+                                                type="submit"
+                                                class="rounded-lg bg-[#19372c] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#10291f]"
+                                            >
+                                                Simpan Perubahan
+                                            </button>
+                                        </form>
+                                    </details>
+                                @endif
 
                                 <form
                                     action="{{ route('comments.destroy', [
@@ -367,7 +371,7 @@
                                         'comment' => data_get($comment, 'id')
                                     ]) }}"
                                     method="POST"
-                                    class="mt-4"
+                                    class="{{ $isOwner ? 'mt-4' : '' }}"
                                     onsubmit="return confirm('Apakah Anda yakin ingin menghapus komentar ini?')"
                                 >
                                     @csrf
@@ -377,7 +381,7 @@
                                         type="submit"
                                         class="text-xs font-semibold text-red-600 transition hover:text-red-800"
                                     >
-                                        Hapus Komentar
+                                        Hapus Komentar {{ $isAdmin && !$isOwner ? '(Admin)' : '' }}
                                     </button>
                                 </form>
 

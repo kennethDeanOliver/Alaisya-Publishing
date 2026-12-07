@@ -14,29 +14,13 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-{
-    // Admin account
-    User::create([
-        'name' => 'Admin Alaisya',
-        'email' => 'admin@alaisya.com',
-        'password' => bcrypt('password'),
-        'is_admin' => true,
-    ]);
-
-    // Normal user account
-    User::create([
-        'name' => 'Reader',
-        'email' => 'user@alaisya.com',
-        'password' => bcrypt('password'),
-        'is_admin' => false,
-    ]);
-
-    $this->call([
-        BookSeeder::class,
-        AuthorSeeder::class,
-        ArticleSeeder::class,
-        CommentSeeder::class,
-        ReviewSeeder::class,
-    ]);
-}
+    {
+        $this->call([
+            BookSeeder::class,
+            AuthorSeeder::class,
+            ArticleSeeder::class,
+            CommentSeeder::class,
+            ReviewSeeder::class,
+        ]);
+    }
 }

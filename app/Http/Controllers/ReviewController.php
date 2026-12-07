@@ -17,7 +17,12 @@ class ReviewController extends Controller
             'comment' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
         ]);
-        $validated['image'] = $request->file("image")->store('images', 'public');
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file("image")->store('images', 'public');
+        } else {
+            $validated['image'] = null;
+        }
 
         $request->user()->reviews()->create([
             'book_id' => $book->id,

@@ -16,7 +16,12 @@ class CommentController extends Controller
             'comment' => 'required|string',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
         ]);
-        $validated['image'] = $request->file("image")->store('images', 'public');
+        
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file("image")->store('images', 'public');
+        } else {
+            $validated['image'] = null;
+        }
 
         $request->user()->comments()->create([
             'article_id' => $article->id,
@@ -69,21 +74,22 @@ class CommentController extends Controller
     }
 
     public function destroy(Request $request, Article $article, Comment $comment)
-{
-    $comment = $article->comments()
-        ->whereKey($comment->id)
-        ->firstOrFail();
+    {
+        $comment = $article->comments()
+            ->whereKey($comment->id)
+            ->firstOrFail();
 
-    abort_unless(
-        $request->user()->isAdmin() || (int) $comment->user_id === (int) $request->user()->id,
-        403
-    );
+        abort_unless(
+            $request->user()->isAdmin() || (int) $comment->user_id === (int) $request->user()->id,
+            403
+        );
 
-    if ($comment->image) {
-        Storage::disk('public')->delete($comment->image);
+        if ($comment->image) {
+            Storage::disk('public')->delete($comment->image);
+        }
+
+        $comment->delete();
+
+        return back()->with('success', 'Komentar berhasil dihapus.');
     }
-
-    $comment->delete();
-
-    return back()->with('success', 'Komentar berhasil dihapus.');
-}}
+}

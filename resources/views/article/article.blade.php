@@ -277,7 +277,7 @@
                                 @if(data_get($comment, 'image'))
                                     <div class="mt-5 overflow-hidden rounded-lg border border-stone-200 bg-[#faf8f5]">
                                         <img
-                                            src="{{ asset('images/' . $comment->image) }}"
+                                            src="{{ asset('storage/' . $comment->image) }}"
                                             alt="Foto komentar dari {{ $comment->user?->name ?? 'Pengguna terdahulu' }}"
                                             loading="lazy"
                                             class="max-h-80 w-full object-contain"

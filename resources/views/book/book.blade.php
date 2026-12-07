@@ -287,7 +287,7 @@
                         @if(data_get($review, 'image'))
                             <div class="mt-5 overflow-hidden rounded-lg border border-stone-200 bg-[#faf8f5]">
                                 <img
-                                    src="{{ asset('images/' . $review->image) }}"
+                                    src="{{ asset('storage/' . $review->image) }}"
                                     alt="Foto ulasan dari {{ $review->user?->name ?? 'Pengguna terdahulu' }}"
                                     loading="lazy"
                                     class="max-h-80 w-full object-contain"

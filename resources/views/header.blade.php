@@ -7,9 +7,9 @@
 </head>
 <body>
     <header class="sticky top-0 z-50 border-b border-stone-200 bg-[#faf8f5]/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
+        <div class="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 py-3">
 
-            <a href="{{ url('/') }}" class="flex shrink-0 items-center gap-3">
+            <a href="{{ url('/') }}" class="flex shrink-0 items-center gap-3 justify-self-start">
                 <img
                     src="{{ asset('images/logo.jpg') }}"
                     alt="Alaisya Publishing"
@@ -17,7 +17,7 @@
                 >
             </a>
 
-            <nav class="hidden items-center gap-6 text-xs font-medium lg:flex">
+            <nav class="hidden items-center justify-self-center gap-6 text-xs font-medium lg:flex">
 
                 <a href="{{ url('/home') }}"
                 class="text-[#244536] font-semibold hover:text-[#98764f] transition">
@@ -56,44 +56,45 @@
 
             </nav>
 
-            <div class="flex shrink-0 items-center gap-3">
-            <a
-                href="mailto:alaisyaacademy@gmail.com"
-                class="hidden rounded-full bg-[#19372c] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#10291f] sm:inline-flex"
-            >
-                Hubungi Kami
-            </a>
-
-            @guest
+            <div class="flex shrink-0 items-center justify-self-end gap-3">
                 <a
-                    href="{{ url('/login') }}"
-                    class="inline-flex rounded-full border border-[#19372c] px-4 py-2.5 text-xs font-semibold text-[#19372c] transition hover:bg-[#19372c] hover:text-white"
+                    href="mailto:alaisyaacademy@gmail.com"
+                    class="hidden rounded-full bg-[#19372c] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#10291f] sm:inline-flex"
                 >
-                    Masuk
+                    Hubungi Kami
                 </a>
-            @endguest
 
-            @auth
-                <div class="min-w-0 text-right leading-tight">
-                    <p class="max-w-24 truncate text-xs font-semibold text-[#244536] sm:max-w-36">
-                        {{ auth()->user()->name }}
-                    </p>
-                    <p class="hidden max-w-40 truncate text-[11px] text-stone-500 sm:block">
-                        {{ auth()->user()->email }}
-                    </p>
-                </div>
-
-                <form action="{{ url('/logout') }}" method="POST">
-                    @csrf
-                    <button
-                        type="submit"
-                        class="inline-flex rounded-full border border-stone-300 px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                @guest
+                    <a
+                        href="{{ url('/login') }}"
+                        class="inline-flex rounded-full border border-[#19372c] px-4 py-2.5 text-xs font-semibold text-[#19372c] transition hover:bg-[#19372c] hover:text-white"
                     >
-                        Keluar
-                    </button>
-                </form>
-            @endauth
+                        Masuk
+                    </a>
+                @endguest
 
+                @auth
+                    <div class="min-w-0 text-right leading-tight">
+                        <p class="max-w-24 truncate text-xs font-semibold text-[#244536] sm:max-w-36">
+                            {{ auth()->user()->name }}
+                        </p>
+                        <p class="hidden max-w-40 truncate text-[11px] text-stone-500 sm:block">
+                            {{ auth()->user()->email }}
+                        </p>
+                    </div>
+
+                    <form action="{{ url('/logout') }}" method="POST">
+                        @csrf
+                        <button
+                            type="submit"
+                            class="inline-flex rounded-full border border-stone-300 px-4 py-2.5 text-xs font-semibold text-stone-700 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                        >
+                            Keluar
+                        </button>
+                    </form>
+                @endauth
+
+            </div>
         </div>
 
         <div class="border-t border-stone-200 px-6 py-3 lg:hidden">

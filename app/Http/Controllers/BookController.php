@@ -13,16 +13,9 @@ class BookController extends Controller
         return view('book.book', compact('book', 'reviews'));
     }
 
-    public function bookCatalog(Request $request)
+    public function bookCatalog()
     {
-        $search = $request->query('search', '');
-        $category = $request->query('category', 'Semua');
-
-        $books = Book::where('title', 'like', '%' . $search . '%')
-            ->when($category !== 'Semua', function ($query) use ($category) {
-                $query->where('category', $category);
-            })
-            ->orderBy('id')
+        $books = Book::orderBy('id')
             ->paginate(2)
             ->withQueryString();
 
@@ -32,5 +25,12 @@ class BookController extends Controller
     public function bookPublishing()
     {
         return view('book.publishing');
+    }
+
+    public function index(Request $request) {
+        $search = $request->query('search', '');
+        $books = Book::where('title', 'like', '%'.$search.'%')
+        ->orderBy('id')->paginate(2)->withQueryString();
+        return view('book.catalog' , compact('books'));
     }
 }

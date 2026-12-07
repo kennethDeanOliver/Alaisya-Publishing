@@ -20,6 +20,7 @@ Route::get('/authors', [AuthorController::class, 'authors']);
 Route::get('/articles', [ArticleController::class, 'articles']);
 Route::get('/articles/{article:slug}', [ArticleController::class, 'article']);
 Route::get('/catalog', [BookController::class, 'bookCatalog']);
+Route::get('/catalog', [BookController::class, 'index'])->name('catalog.index');
 Route::get('/book/{book:id}', [BookController::class, 'book']);
 Route::get('/publishing', [BookController::class, 'bookPublishing']);
 

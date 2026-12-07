@@ -17,26 +17,26 @@
 </section>
 
 <section class="mx-auto max-w-7xl px-6 py-10">
-    <form method="GET" action="{{ url('/katalog-buku') }}" class="grid gap-3 sm:grid-cols-[1fr_220px_auto]">
+    <form method="GET" action="{{ url('/catalog') }}" class="grid gap-3 sm:grid-cols-[1fr_220px_auto]">
         <label class="sr-only" for="search">Cari buku atau penulis</label>
-        <input id="search" name="search" value="{{ request('search') }}" placeholder="Cari judul, penulis, atau kata kunci..." class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10">
+        <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Cari judul, penulis, atau kata kunci..." class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#315b45] focus:ring-2 focus:ring-[#315b45]/10">
         <label class="sr-only" for="category">Pilih kategori</label>
         <select id="category" name="category" class="rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-700 focus:border-[#315b45]">
             @foreach($categories as $category)
                 <option value="{{ $category }}" @selected($activeCategory === $category)>{{ $category }}</option>
             @endforeach
         </select>
-        <button class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10291f]">Cari Buku</button>
+        <button type="submit" class="rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10291f]">Cari Buku</button>
     </form>
 
     <div class="mt-6 flex flex-wrap gap-2">
         @foreach($categories as $category)
-            <a href="{{ url('/katalog-buku') }}?category={{ urlencode($category) }}" class="rounded-full border px-4 py-2 text-xs font-medium transition {{ $activeCategory === $category ? 'border-[#19372c] bg-[#19372c] text-white' : 'border-stone-300 bg-white text-stone-600 hover:border-[#19372c]' }}">{{ $category }}</a>
+            <a href="{{ url('/catalog') }}?category={{ urlencode($category) }}" class="rounded-full border px-4 py-2 text-xs font-medium transition {{ $activeCategory === $category ? 'border-[#19372c] bg-[#19372c] text-white' : 'border-stone-300 bg-white text-stone-600 hover:border-[#19372c]' }}">{{ $category }}</a>
         @endforeach
     </div>
 
     <div class="mt-9 flex items-center justify-between">
-        <p class="text-sm text-stone-500">Menampilkan <span class="font-semibold text-stone-800">{{ count($books) }}</span> buku</p>
+        <p class="text-sm text-stone-500">Menampilkan <span class="font-semibold text-stone-800">{{ $books->total() }}</span> buku</p>
         <select aria-label="Urutkan buku" class="rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-600">
             <option>Terbaru</option><option>Judul A–Z</option><option>Harga terendah</option>
         </select>
@@ -62,6 +62,10 @@
         @empty
             <div class="col-span-full rounded-xl border border-dashed border-stone-300 py-16 text-center text-sm text-stone-500">Buku tidak ditemukan. Coba kata kunci atau kategori lain.</div>
         @endforelse
+    </div>
+
+    <div class="mt-8">
+        {{ $books->links() }}
     </div>
 </section>
 @endsection

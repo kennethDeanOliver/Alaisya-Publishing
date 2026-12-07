@@ -110,12 +110,5 @@
     </div>
 
     {{-- Static pagination styling for the assignment mockup --}}
-    <div class="mt-10 flex items-center justify-center gap-2">
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#19372c] text-xs font-semibold text-white">1</span>
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-xs text-stone-400">2</span>
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-xs text-stone-400">3</span>
-        <span class="px-2 text-stone-400">...</span>
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white text-xs text-stone-400">→</span>
-    </div>
-</section>
+
 @endsection

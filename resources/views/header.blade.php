@@ -20,7 +20,7 @@
             <nav class="hidden items-center justify-self-center gap-6 text-xs font-medium lg:flex">
 
                 <a href="{{ url('/home') }}"
-                class="text-[#244536] font-semibold hover:text-[#98764f] transition">
+                class="text-stone-700 hover:text-[#244536] transition">
                     Beranda
                 </a>
 
@@ -100,7 +100,7 @@
         <div class="border-t border-stone-200 px-6 py-3 lg:hidden">
             <nav class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-3 text-xs font-medium">
 
-                <a href="{{ url('/') }}" class="text-[#244536]">Beranda</a>
+                <a href="{{ url('/') }}" class="text-stone-700">Beranda</a>
                 <a href="{{ url('/catalog') }}" class="text-stone-700">Katalog Buku</a>
                 <a href="{{ url('/services') }}" class="text-stone-700">Layanan</a>
                 <a href="{{ url('/publishing') }}" class="text-stone-700">Terbitkan Buku</a>

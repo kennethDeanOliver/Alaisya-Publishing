@@ -13,9 +13,7 @@
             <h1 class="mt-3 font-serif text-4xl font-semibold leading-tight text-stone-900 md:text-5xl">Tentang Kami</h1>
             <p class="mt-5 text-sm leading-7 text-stone-600">Alaisya Publishing adalah penerbit buku yang berkomitmen untuk menghadirkan karya-karya berkualitas dan bermanfaat bagi masyarakat. Kami percaya bahwa setiap gagasan memiliki nilai dan setiap penulis berhak mendapatkan pendampingan untuk menerbitkan karyanya.</p>
             <p class="mt-4 text-sm leading-7 text-stone-600">Melalui proses penerbitan yang profesional, tim kami mendampingi penulis sejak pengembangan naskah, penyuntingan, desain, hingga distribusi.</p>
-            <div class="cursor-not-allowed inline-block">
-                <a href="{{ url('/terbitkan-buku') }}" aria-disabled="true" tabindex="-1" class="pointer-events-none select-none mt-7 inline-flex rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10291f]">Pelajari Lebih Lanjut →</a>
-            </div>
+            <a href="{{ url('/publishing') }}" aria-disabled="true" tabindex="-1" class="mt-7 inline-flex rounded-lg bg-[#19372c] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10291f]">Pelajari Lebih Lanjut →</a>
         </div>
     </div>
 </section>

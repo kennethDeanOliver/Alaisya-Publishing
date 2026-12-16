@@ -22,11 +22,6 @@ class BookController extends Controller
         return view('book.catalog', compact('books'));
     }
 
-    public function bookPublishing()
-    {
-        return view('book.publishing');
-    }
-
     public function index(Request $request) {
         $search = $request->query('search', '');
         $books = Book::where('title', 'like', '%'.$search.'%')

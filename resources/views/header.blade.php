@@ -54,6 +54,11 @@
                     Tentang Kami
                 </a>
 
+                <a href="{{ url('/contacts') }}"
+                class="text-stone-700 hover:text-[#244536] transition">
+                    Kontak
+                </a>
+
             </nav>
 
             <div class="flex shrink-0 items-center justify-self-end gap-3">
@@ -107,6 +112,7 @@
                 <a href="{{ url('/authors') }}" class="text-stone-700">Penulis</a>
                 <a href="{{ url('/articles') }}" class="text-stone-700">Artikel</a>
                 <a href="{{ url('/about') }}" class="text-stone-700">Tentang Kami</a>
+                <a href="{{ url('/contacts') }}" class="text-stone-700">Kontak</a>
 
                 @guest
                     <a

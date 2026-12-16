@@ -35,6 +35,7 @@
                     <li><a href="{{ url('/') }}" class="hover:text-white transition">Beranda</a></li>
                     <li><a href="{{ url('/catalog') }}" class="hover:text-white transition">Katalog Buku</a></li>
                     <li><a href="{{ url('/about') }}" class="hover:text-white transition">Tentang Kami</a></li>
+                    <li><a href="{{ url('/contacts') }}" class="hover:text-white transition">Kontak</a></li>
                 </ul>
             </div>
 

@@ -59,6 +59,17 @@
                     Kontak
                 </a>
 
+                @auth
+    @if(auth()->user()->isAdmin())
+        <a
+            href="{{ route('admin.books.index') }}"
+            class="font-semibold text-[#8b6c45] hover:text-[#244536] transition"
+        >
+            Admin
+        </a>
+    @endif
+@endauth
+
             </nav>
 
             <div class="flex shrink-0 items-center justify-self-end gap-3">
@@ -113,6 +124,17 @@
                 <a href="{{ url('/articles') }}" class="text-stone-700">Artikel</a>
                 <a href="{{ url('/about') }}" class="text-stone-700">Tentang Kami</a>
                 <a href="{{ url('/contacts') }}" class="text-stone-700">Kontak</a>
+
+                @auth
+    @if(auth()->user()->isAdmin())
+        <a
+            href="{{ route('admin.books.index') }}"
+            class="font-semibold text-[#8b6c45]"
+        >
+            Admin Dashboard
+        </a>
+    @endif
+@endauth
 
                 @guest
                     <a

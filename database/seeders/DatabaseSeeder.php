@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             AuthorSeeder::class,
             ArticleSeeder::class,
             ContactSeeder::class,
+            BookCategorySeeder::class,
+            ArticleCategorySeeder::class,
         ]);
     }
 }
